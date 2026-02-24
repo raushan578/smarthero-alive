@@ -1,28 +1,22 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
-
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import React from 'react';
+import { StatusBar, useColorScheme, View } from 'react-native';
+// import { GestureHandlerRootView } from "react-native-gesture-handler";
+// import { SafeAreaProvider } from "react-native-safe-area-context";
+import { NavigationRouter } from './src/navigation/NavigationRouter';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
 
   return (
-    <View style={styles.container}>
+    // <GestureHandlerRootView style={{ flex: 1 }}>
+    // <SafeAreaProvider>
+    <View style={{ flex: 1, backgroundColor: isDarkMode ? '#000' : '#fff' }}>
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <NewAppScreen templateFileName="App.tsx" />
+      <NavigationRouter />
     </View>
+    // </SafeAreaProvider>
+    // </GestureHandlerRootView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;
